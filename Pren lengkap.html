@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rumah Kedua Penuh Kenangan</title>
+  
+  <!-- Tailwind CSS untuk tata letak modern & responsif -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Estetik dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+
+  <script>
+    // Konfigurasi Tailwind untuk warna tema "Dreamy Classic Blue & Ocean Breeze"
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            hangat: {
+              cream: '#F0F4F8',      // Misty Blue Sky (Latar belakang utama)
+              beige: '#E1E8F0',      // Oatmeal Cloud (Latar belakang kartu)
+              pink: '#C4D3E0',       // Muted Periwinkle (Aksen border & selotip)
+              terracotta: '#3B5E7C', // Deep Ocean Blue (Warna utama tombol & tajuk)
+              cokelat: '#1E2B38',    // Midnight Navy (Warna teks gelap)
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            tulis: ['"Caveat"', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Efek transisi halus dan animasi kustom */
+    .fade-in-load {
+      animation: fadeIn 1.2s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Animasi melayang lembut (floating) */
+    .floating {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Animasi amplop interaktif */
+    .envelope-container {
+      perspective: 1000px;
+    }
+
+    .envelope {
+      position: relative;
+      transition: transform 0.8s ease;
+      transform-style: preserve-3d;
+    }
+
+    /* Partikel cinta mengapung */
+    .heart-particle {
+      position: absolute;
+      pointer-events: none;
+      animation: floatUp 3s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-150px) translateX(var(--random-x)) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Isolasi scroll bar estetik */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F0F4F8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3B5E7C;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="bg-hangat-cream text-hangat-cokelat font-sans min-h-screen overflow-x-hidden">
+
+  <!-- ================= STREAMING_CHUNK: Merender Bagian Lobi Utama (9 Amplop) ================= -->
+  <section id="lobby-section" class="min-h-screen py-16 px-4 md:px-8 max-w-6xl mx-auto transition-all duration-1000">
+    
+    <!-- Header Pembuka Lobi -->
+    <div class="text-center mb-12 fade-in-load">
+      <span class="text-hangat-terracotta uppercase tracking-widest text-sm font-semibold">Sebuah Persembahan Istimewa</span>
+      <h1 class="font-serif text-3xl md:text-5xl mt-2 mb-4 text-hangat-cokelat font-bold">Sedikit Cerita, Banyak Kenangan</h1>
+      <p class="text-gray-500 max-w-2xl mx-auto">Setiap amplop menyimpan cerita yang berbeda, ditulis khusus untuk seseorang yang telah memberikan warna dalam perjalanan ini.</p>
+    </div>
+
+    <!-- GRID 9 AMPLOP -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
+      
+      <!-- AMPLOP 1 -->
+      <div class="flex flex-col items-center">
+        <div class="envelope-container cursor-pointer w-full" onclick="openSurat(1)">
+          <div class="bg-hangat-beige border border-hangat-pink/40 shadow-xl rounded-2xl p-6 relative hover:scale-105 transition-all duration-300 group overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
+              <div class="w-12 h-12 rounded-full bg-hangat-terracotta border-4 border-hangat-cream shadow flex items-center justify-center text-white text-lg">✉️</div>
+            </div>
+            <div class="h-32 flex flex-col justify-between items-center relative">
+              <div class="w-full border-t border-dashed border-hangat-terracotta/30"></div>
+              <p class="text-hangat-cokelat font-tulis text-xl mt-4">Ketuk untuk Membuka</p>
+              <div class="w-full border-b border-dashed border-hangat-terracotta/30"></div>
+            </div>
+          </div>
+        </div>
+        <p class="mt-4 font-bold text-hangat-terracotta text-lg tracking-wide text-center">Albani</p>
+      </div>
+
+      <!-- AMPLOP 2 -->
+      <div class="flex flex-col items-center">
+        <div class="envelope-container cursor-pointer w-full" onclick="openSurat(2)">
+          <div class="bg-hangat-beige border border-hangat-pink/40 shadow-xl rounded-2xl p-6 relative hover:scale-105 transition-all duration-300 group overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
+              <div class="w-12 h-12 rounded-full bg-hangat-terracotta border-4 border-hangat-cream shadow flex items-center justify-center text-white text-lg">✉️</div>
+            </div>
+            <div class="h-32 flex flex-col justify-between items-center relative">
+              <div class="w-full border-t border-dashed border-hangat-terracotta/30"></div>
+              <p class="text-hangat-cokelat font-tulis text-xl mt-4">Ketuk untuk Membuka</p>
+              <div class="w-full border-b border-dashed border-hangat-terracotta/30"></div>
+            </div>
+          </div>
+        </div>
+        <p class="mt-4 font-bold text-hangat-terracotta text-lg tracking-wide text-center">Berwyn</p>
+      </div>
+
+      <!-- AMPLOP 3 -->
+      <div class="flex flex-col items-center">
+        <div class="envelope-container cursor-pointer w-full" onclick="openSurat(3)">
+          <div class="bg-hangat-beige border border-hangat-pink/40 shadow-xl rounded-2xl p-6 relative hover:scale-105 transition-all duration-300 group overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
+              <div class="w-12 h-12 rounded-full bg-hangat-terracotta border-4 border-hangat-cream shadow flex items-center justify-center text-white text-lg">✉️</div>
+            </div>
+            <div class="h-32 flex flex-col justify-between items-center relative">
+              <div class="w-full border-t border-dashed border-hangat-terracotta/30"></div>
+              <p class="text-hangat-cokelat font-tulis text-xl mt-4">Ketuk untuk Membuka</p>
+              <div class="w-full border-b border-dashed border-hangat-terracotta/30"></div>
+            </div>
+          </div>
+        </div>
+        <p class="mt-4 font-bold text-hangat-terracotta text-lg tracking-wide text-center">Queen</p>
+      </div>
+
+      <!-- AMPLOP 4 -->
+      <div class="flex flex-col items-center">
+        <div class="envelope-container cursor-pointer w-full" onclick="openSurat(4)">
+          <div class="bg-hangat-beige border border-hangat-pink/40 shadow-xl rounded-2xl p-6 relative hover:scale-105 transition-all duration-300 group overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
+              <div class="w-12 h-12 rounded-full bg-hangat-terracotta border-4 border-hangat-cream shadow flex items-center justify-center text-white text-lg">✉️</div>
+            </div>
+            <div class="h-32 flex flex-col justify-between items-center relative">
+              <div class="w-full border-t border-dashed border-hangat-terracotta/30"></div>
+              <p class="text-hangat-cokelat font-tulis text-xl mt-4">Ketuk untuk Membuka</p>
+              <div class="w-full border-b border-dashed border-hangat-terracotta/30"></div>
+            </div>
+          </div>
+        </div>
+        <p class="mt-4 font-bold text-hangat-terracotta text-lg tracking-wide text-center">Octa</p>
+      </div>
+
+      <!-- AMPLOP 5 -->
+      <div class="flex flex-col items-center">
+        <div class="envelope-container cursor-pointer w-full" onclick="openSurat(5)">
+          <div class="bg-hangat-beige border border-hangat-pink/40 shadow-xl rounded-2xl p-6 relative hover:scale-105 transition-all duration-300 group overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
+              <div class="w-12 h-12 rounded-full bg-hangat-terracotta border-4 border-hangat-cream shadow flex items-center justify-center text-white text-lg">✉️</div>
+            </div>
+            <div class="h-32 flex flex-col justify-between items-center relative">
+              <div class="w-full border-t border-dashed border-hangat-terracotta/30"></div>
+              <p class="text-hangat-cokelat font-tulis text-xl mt-4">Ketuk untuk Membuka</p>
+              <div class="w-full border-b border-dashed border-hangat-terracotta/30"></div>
+            </div>
+          </div>
+        </div>
+        <p class="mt-4 font-bold text-hangat-terracotta text-lg tracking-wide text-center">Yuna</p>
+      </div>
+
+      <!-- AMPLOP 6 -->
+      <div class="flex flex-col items-center">
+        <div class="envelope-container cursor-pointer w-full" onclick="openSurat(6)">
+          <div class="bg-hangat-beige border border-hangat-pink/40 shadow-xl rounded-2xl p-6 relative hover:scale-105 transition-all duration-300 group overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
+              <div class="w-12 h-12 rounded-full bg-hangat-terracotta border-4 border-hangat-cream shadow flex items-center justify-center text-white text-lg">✉️</div>
+            </div>
+            <div class="h-32 flex flex-col justify-between items-center relative">
+              <div class="w-full border-t border-dashed border-hangat-terracotta/30"></div>
+              <p class="text-hangat-cokelat font-tulis text-xl mt-4">Ketuk untuk Membuka</p>
+              <div class="w-full border-b border-dashed border-hangat-terracotta/30"></div>
+            </div>
+          </div>
+        </div>
+        <p class="mt-4 font-bold text-hangat-terracotta text-lg tracking-wide text-center">Radja</p>
+      </div>
+
+      <!-- AMPLOP 7 -->
+      <div class="flex flex-col items-center">
+        <div class="envelope-container cursor-pointer w-full" onclick="openSurat(7)">
+          <div class="bg-hangat-beige border border-hangat-pink/40 shadow-xl rounded-2xl p-6 relative hover:scale-105 transition-all duration-300 group overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
+              <div class="w-12 h-12 rounded-full bg-hangat-terracotta border-4 border-hangat-cream shadow flex items-center justify-center text-white text-lg">✉️</div>
+            </div>
+            <div class="h-32 flex flex-col justify-between items-center relative">
+              <div class="w-full border-t border-dashed border-hangat-terracotta/30"></div>
+              <p class="text-hangat-cokelat font-tulis text-xl mt-4">Yuna</p>
+              <div class="w-full border-b border-dashed border-hangat-terracotta/30"></div>
+            </div>
+          </div>
+        </div>
+        <p class="mt-4 font-bold text-hangat-terracotta text-lg tracking-wide text-center">Fatma</p>
+      </div>
+
+      <!-- AMPLOP 8 -->
+      <div class="flex flex-col items-center">
+        <div class="envelope-container cursor-pointer w-full" onclick="openSurat(8)">
+          <div class="bg-hangat-beige border border-hangat-pink/40 shadow-xl rounded-2xl p-6 relative hover:scale-105 transition-all duration-300 group overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
+              <div class="w-12 h-12 rounded-full bg-hangat-terracotta border-4 border-hangat-cream shadow flex items-center justify-center text-white text-lg">✉️</div>
+            </div>
+            <div class="h-32 flex flex-col justify-between items-center relative">
+              <div class="w-full border-t border-dashed border-hangat-terracotta/30"></div>
+              <p class="text-hangat-cokelat font-tulis text-xl mt-4">Ketuk untuk Membuka</p>
+              <div class="w-full border-b border-dashed border-hangat-terracotta/30"></div>
+            </div>
+          </div>
+        </div>
+        <p class="mt-4 font-bold text-hangat-terracotta text-lg tracking-wide text-center">Freda</p>
+      </div>
+
+      <!-- AMPLOP 9 -->
+      <div class="flex flex-col items-center">
+        <div class="envelope-container cursor-pointer w-full" onclick="openSurat(9)">
+          <div class="bg-hangat-beige border border-hangat-pink/40 shadow-xl rounded-2xl p-6 relative hover:scale-105 transition-all duration-300 group overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
+              <div class="w-12 h-12 rounded-full bg-hangat-terracotta border-4 border-hangat-cream shadow flex items-center justify-center text-white text-lg">✉️</div>
+            </div>
+            <div class="h-32 flex flex-col justify-between items-center relative">
+              <div class="w-full border-t border-dashed border-hangat-terracotta/30"></div>
+              <p class="text-hangat-cokelat font-tulis text-xl mt-4">Ketuk untuk Membuka</p>
+              <div class="w-full border-b border-dashed border-hangat-terracotta/30"></div>
+            </div>
+          </div>
+        </div>
+        <p class="mt-4 font-bold text-hangat-terracotta text-lg tracking-wide text-center">Rifky</p>
+      </div>
+
+    </div>
+
+    <!-- ================= STREAMING_CHUNK: Mengunci Album Foto Agar Permanen ================= -->
+    <div id="global-album-section" class="border-t border-hangat-pink/40 pt-16">
+      <div class="text-center mb-12">
+        <span class="text-hangat-terracotta uppercase tracking-widest text-xs font-bold">Galeri Kenangan Kita</span>
+        <h2 class="font-serif text-3xl font-bold mt-1 text-hangat-cokelat">Album Foto </h2>
+        <div class="w-16 h-1 bg-hangat-terracotta mx-auto mt-3 rounded-full"></div>
+        <p class="text-sm text-gray-500 mt-2">Kisah Kita Abadi Selamanya</p>
+      </div>
+
+      <!-- Grid 6 Foto Polaroid Permanen (16:9) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- FOTO 1 -->
+        <div class="bg-white p-4 shadow-md rounded-lg transform -rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-300 border border-gray-100">
+          <div class="bg-gray-100 aspect-video overflow-hidden rounded mb-3">
+            <img class="w-full h-full object-cover" src="WhatsApp Image 2026-06-15 at 11.09.57 PM (1).jpeg" alt="Momen Kelas 1">
+          </div>
+          <p class="font-tulis text-xl text-center text-gray-700">Damkar🚒</p>
+        </div>
+
+        <!-- FOTO 2 -->
+        <div class="bg-white p-4 shadow-md rounded-lg transform rotate-1 hover:rotate-0 hover:scale-105 transition-all duration-300 border border-gray-100">
+          <div class="bg-gray-100 aspect-video overflow-hidden rounded mb-3">
+            <img class="w-full h-full object-cover" src="WhatsApp Image 2026-06-15 at 8.31.42 PM.jpeg" alt="Momen Kelas 2">
+          </div>
+          <p class="font-tulis text-xl text-center text-gray-700">Bukber🍽</p>
+        </div>
+
+        <!-- FOTO 3 -->
+        <div class="bg-white p-4 shadow-md rounded-lg transform -rotate-1 hover:rotate-0 hover:scale-105 transition-all duration-300 border border-gray-100">
+          <div class="bg-gray-100 aspect-video overflow-hidden rounded mb-3">
+            <img class="w-full h-full object-cover" src="WhatsApp Image 2026-06-15 at 8.31.43 PM.jpeg" alt="Momen Kelas 3">
+          </div>
+          <p class="font-tulis text-xl text-center text-gray-700">Surya Kencana✨</p>
+        </div>
+
+        <!-- FOTO 4 -->
+        <div class="bg-white p-4 shadow-md rounded-lg transform rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-300 border border-gray-100">
+          <div class="bg-gray-100 aspect-video overflow-hidden rounded mb-3">
+            <img class="w-full h-full object-cover" src="WhatsApp Image 2026-06-15 at 8.31.44 PM (1).jpeg" alt="Momen Kelas 4">
+          </div>
+          <p class="font-tulis text-xl text-center text-gray-700">After US📝</p>
+        </div>
+
+        <!-- FOTO 5 -->
+        <div class="bg-white p-4 shadow-md rounded-lg transform -rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-300 border border-gray-100">
+          <div class="bg-gray-100 aspect-video overflow-hidden rounded mb-3">
+            <img class="w-full h-full object-cover" src="WhatsApp Image 2026-06-15 at 8.31.44 PM.jpeg" alt="Momen Kelas 5">
+          </div>
+          <p class="font-tulis text-xl text-center text-gray-700">Kebun Raya Bogor🐾</p>
+        </div>
+
+        <!-- FOTO 6 -->
+        <div class="bg-white p-4 shadow-md rounded-lg transform rotate-1 hover:rotate-0 hover:scale-105 transition-all duration-300 border border-gray-100">
+          <div class="bg-gray-100 aspect-video overflow-hidden rounded mb-3">
+            <img class="w-full h-full object-cover" src="WhatsApp Image 2026-06-15 at 8.31.46 PM.jpeg" alt="Momen Kelas 6">
+          </div>
+          <p class="font-tulis text-xl text-center text-gray-700">Graduation💖</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footnote Lobi -->
+    <div class="text-center mt-20 text-xs text-gray-400">
+      <p>&copy; 2026 Kelas Kita. Dibuat dengan cinta untuk Guruku Tercinta.</p>
+    </div>
+  </section>
+
+
+  <!-- ================= STREAMING_CHUNK: Merender Kontainer Surat yang Berbeda (9 Bagian) ================= -->
+  <section id="content-section-wrapper" class="hidden min-h-screen py-16 px-4 md:px-8 max-w-4xl mx-auto">
+    
+    <!-- HEADER NAVIGASI TUTUP SURAT (ATAS) -->
+    <div class="flex justify-between items-center mb-8 bg-white/40 backdrop-blur-sm p-3 rounded-2xl border border-hangat-pink/20">
+      <button onclick="closeActiveSurat()" class="flex items-center gap-2 px-4 py-2 bg-hangat-terracotta hover:bg-hangat-cokelat text-white rounded-full text-sm font-semibold transition-all duration-300 shadow-md">
+        ← Tutup Surat
+      </button>
+      <div class="text-xs text-hangat-cokelat/80 text-center italic">Terimakasih Untuk Cerita Yang Kita Rangkai Bersama</div>
+    </div>
+
+    <!-- SURAT 1: Albani -->
+    <div id="letter-card-1" class="hidden letter-card bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-hangat-pink/20 relative overflow-hidden mb-16 transform scale-95 opacity-0 transition-all duration-1000">
+      <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-2 bg-hangat-pink/40 w-32 h-8 rotate-1 opacity-80 rounded shadow-sm"></div>
+      <div class="flex justify-between items-start border-b border-hangat-pink/30 pb-6 mb-8">
+        <div>
+          <h2 class="font-serif text-2xl md:text-3xl font-bold text-hangat-terracotta">Albani</h2>
+          <p class="text-sm text-gray-500 mt-1"></p>
+        </div>
+        <div class="text-right text-sm text-gray-400"><p>Juni, 2026</p></div>
+      </div>
+      <div class="space-y-6 text-base md:text-lg leading-relaxed text-justify font-sans">
+        <p>
+          Happy Graduation!! Ban ga kerasa ya kisah kita sudah berada di penghujung waktu, makasih ya udah mau jadi temen baik yang asik dia ajak ngobrol,main,bercanda sampai curhat. Gw bersyukur banget bisa punya teman kaya lu ban semoga lu sehat selalu deh ban. Makasih sudah mewarnai cerita di dalam hidup gw. Maaf juga ya kalau gw ada salah sama lu atau ada kata kata yang bikin lu kurang berkesan atau ada perlakuan gw yang bikin lu marah 
+        </p>
+        <p>
+          See You On Top Ban!!
+        </p>
+      </div>
+      <div class="mt-12 flex flex-col items-end border-t border-hangat-pink/30 pt-6">
+        <p class="text-sm text-gray-500">Salam </p>
+        <p class="font-tulis text-3xl text-hangat-terracotta mt-2 mb-1">Bima</p>
+        <p class="font-bold text-hangat-cokelat"></p>
+      </div>
+    </div>
+
+    <!-- SURAT 2: KESABARAN MENDIDIK -->
+    <div id="letter-card-2" class="hidden letter-card bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-hangat-pink/20 relative overflow-hidden mb-16 transform scale-95 opacity-0 transition-all duration-1000">
+      <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-2 bg-hangat-pink/40 w-32 h-8 rotate-1 opacity-80 rounded shadow-sm"></div>
+      <div class="flex justify-between items-start border-b border-hangat-pink/30 pb-6 mb-8">
+        <div>
+          <h2 class="font-serif text-2xl md:text-3xl font-bold text-hangat-terracotta">Berwyn</h2>
+          <p class="text-sm text-gray-500 mt-1"></p>
+        </div>
+        <div class="text-right text-sm text-gray-400"><p>Juni, 2026</p></div>
+      </div>
+      <div class="space-y-6 text-base md:text-lg leading-relaxed text-justify font-sans">
+        <p>
+          Happy Graduation!! Ber ga kerasa ya kisah sekolah kita sudah di ujung cerita, Makasih ya lu udh mau jadi temen yang baik, lu udh ngajarin gw tentang banyak hal yang gw ga ngerti, makasih juga ya lu jemput jemput. Gw berharap pertemanan kita ga berakhir di sini ber, Semoga lu makin semangat latihan nya ber dan bikin orang tua lu bangga ber, Maaf ya kalau gw selama ini sering ngerepotin lu, gw juga minta maaf kalo ada kalimat atau perilaku gw yang bikin lu sakit hati 
+        </p>
+        <p>
+          See You On Top Ber!!
+        </p>
+      </div>
+      <div class="mt-12 flex flex-col items-end border-t border-hangat-pink/30 pt-6">
+        <p class="text-sm text-gray-500">Salam</p>
+        <p class="font-tulis text-3xl text-hangat-terracotta mt-2 mb-1">Bima</p>
+        <p class="font-bold text-hangat-cokelat"></p>
+      </div>
+    </div>
+
+    <!-- SURAT 3: PERMOHONAN MAAF -->
+    <div id="letter-card-3" class="hidden letter-card bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-hangat-pink/20 relative overflow-hidden mb-16 transform scale-95 opacity-0 transition-all duration-1000">
+      <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-2 bg-hangat-pink/40 w-32 h-8 rotate-1 opacity-80 rounded shadow-sm"></div>
+      <div class="flex justify-between items-start border-b border-hangat-pink/30 pb-6 mb-8">
+        <div>
+          <h2 class="font-serif text-2xl md:text-3xl font-bold text-hangat-terracotta">Queen</h2>
+          <p class="text-sm text-gray-500 mt-1"></p>
+        </div>
+        <div class="text-right text-sm text-gray-400"><p>Juni, 2026</p></div>
+      </div>
+      <div class="space-y-6 text-base md:text-lg leading-relaxed text-justify font-sans">
+        <p>
+          Happy Graduation!! 3 tahun ga kerasa ya. Perasaan baru kemarin bakar baka di rumah lu. Tapi sekarang udh pada misah aja. Terima kasih karena selama ini sudah menjadi teman yang baik buat gw. Terima kasih ya untuk semua tawa, semua cerita, dan semua kenangan yang lu berikan yang mungkin nggak bakal bisa keulang lagi. Maaf juga ya kalau gw ada salah sama lu atau tingkah gw yang bikin lu kesel. Semangat terus ya belajar nya
+        </p>
+        <p>
+          See You On Top Win!!
+        </p>
+      </div>
+      <div class="mt-12 flex flex-col items-end border-t border-hangat-pink/30 pt-6">
+        <p class="text-sm text-gray-500">Salam</p>
+        <p class="font-tulis text-3xl text-hangat-terracotta mt-2 mb-1">Bima Nur Syahdan</p>
+        <p class="font-bold text-hangat-cokelat"></p>
+      </div>
+    </div>
+
+    <!-- SURAT 4: KESAN DAN PESAN -->
+    <div id="letter-card-4" class="hidden letter-card bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-hangat-pink/20 relative overflow-hidden mb-16 transform scale-95 opacity-0 transition-all duration-1000">
+      <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-2 bg-hangat-pink/40 w-32 h-8 rotate-1 opacity-80 rounded shadow-sm"></div>
+      <div class="flex justify-between items-start border-b border-hangat-pink/30 pb-6 mb-8">
+        <div>
+          <h2 class="font-serif text-2xl md:text-3xl font-bold text-hangat-terracotta">Octa</h2>
+          <p class="text-sm text-gray-500 mt-1"></p>
+        </div>
+        <div class="text-right text-sm text-gray-400"><p>Juni, 2026</p></div>
+      </div>
+      <div class="space-y-6 text-base md:text-lg leading-relaxed text-justify font-sans">
+        <p>
+          Happy Graduation!! Makasih ya untuk 3 tahunnya ya Ta. Makasih ya Ta untuk kenangan yang kita rangkai bersama. Makasih ya Ta telah menambahkan warna di hidup gw. Gw bersyukur Ta punya temen kaya lu. Gw berharap cerita kita ga berakhir sampai disini Ta, walaupun kita udh beda sekolah tapi usahain masih main bareng ya ta makasih Ta atas semua tawa, cerita, dan pelajaran yang lu berikan. semoga lu sehat terus ya Ta. maafin gw ya kalo gw ada salah sama lu ada perbuatn gw yang bikin lu sakit hati 
+        </p>
+        <p>
+          See You On Top Ta!!
+        </p>
+      </div>
+      <div class="mt-12 flex flex-col items-end border-t border-hangat-pink/30 pt-6">
+        <p class="text-sm text-gray-500">Salam</p>
+        <p class="font-tulis text-3xl text-hangat-terracotta mt-2 mb-1">Bima</p>
+        <p class="font-bold text-hangat-cokelat"></p>
+      </div>
+    </div>
+
+    <!-- SURAT 5: DEDIKASI GURU -->
+    <div id="letter-card-5" class="hidden letter-card bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-hangat-pink/20 relative overflow-hidden mb-16 transform scale-95 opacity-0 transition-all duration-1000">
+      <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-2 bg-hangat-pink/40 w-32 h-8 rotate-1 opacity-80 rounded shadow-sm"></div>
+      <div class="flex justify-between items-start border-b border-hangat-pink/30 pb-6 mb-8">
+        <div>
+          <h2 class="font-serif text-2xl md:text-3xl font-bold text-hangat-terracotta">Yuna</h2>
+          <p class="text-sm text-gray-500 mt-1"></p>
+        </div>
+        <div class="text-right text-sm text-gray-400"><p>Juni, 2026</p></div>
+      </div>
+      <div class="space-y-6 text-base md:text-lg leading-relaxed text-justify font-sans">
+        <p>
+          Happy Graduation!! 3 Tahun kerasa cepet banget ya Yun. Makasih ya Yunudah mau menambah kan udah menambahkan kata di dalam cerita, Walaupun kita udh berpisah dengan jalan masing masing gw berharap lu tetap mau main bareng Yun. Jangan lupain kita semua ya Yun. Semoga lu sukses ya Yun Terimakasih ya sudah mau berbagi cerita,tawa, dan pengalaman. Gw juga minta maaf ya kalau gw ada salah sama lu atau perbuatan gw yang bikin lu emosi 
+        </p>
+        <p>
+          See You on top Yuna!!
+        </p>
+      </div>
+      <div class="mt-12 flex flex-col items-end border-t border-hangat-pink/30 pt-6">
+        <p class="text-sm text-gray-500">Salam</p>
+        <p class="font-tulis text-3xl text-hangat-terracotta mt-2 mb-1">Si paling gosip boy</p>
+        <p class="font-bold text-hangat-cokelat">Bima</p>
+      </div>
+    </div>
+
+    <!-- SURAT 6: DOA SETULUS HATI -->
+    <div id="letter-card-6" class="hidden letter-card bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-hangat-pink/20 relative overflow-hidden mb-16 transform scale-95 opacity-0 transition-all duration-1000">
+      <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-2 bg-hangat-pink/40 w-32 h-8 rotate-1 opacity-80 rounded shadow-sm"></div>
+      <div class="flex justify-between items-start border-b border-hangat-pink/30 pb-6 mb-8">
+        <div>
+          <h2 class="font-serif text-2xl md:text-3xl font-bold text-hangat-terracotta">Radja </h2>
+          <p class="text-sm text-gray-500 mt-1"></p>
+        </div>
+        <div class="text-right text-sm text-gray-400"><p>Juni, 2026</p></div>
+      </div>
+      <div class="space-y-6 text-base md:text-lg leading-relaxed text-justify font-sans">
+        <p>
+          Happy Graduation!! Makasih ya Ja Selama temenan sama lu gw banyak belajar hal baru. Makasih juga lu udh mau ketawa,bercanda bareng sama gw. walaupun kita udh beda sekolah gw berharap kebersaamaan kita ga berakhir di sini Ja. Makasih ya Ja untuk semua ilmu yang lu berikan ke gw. Semangat terus ya ja gw yakin lu pasti bisa kok menggapai cita cita lu dan bikin oang tua lu bangga. Gw minta maaf ya kalau gw ada salah sama lu entah dari kata kata atau perbuatan
+        <p>
+          See You On Top Ja!!
+        </p>
+      </div>
+      <div class="mt-12 flex flex-col items-end border-t border-hangat-pink/30 pt-6">
+        <p class="text-sm text-gray-500">Salam</p>
+        <p class="font-tulis text-3xl text-hangat-terracotta mt-2 mb-1">Bima</p>
+        <p class="font-bold text-hangat-cokelat"></p>
+      </div>
+    </div>
+
+    <!-- SURAT 7: MEMORI MANIS KELAS -->
+    <div id="letter-card-7" class="hidden letter-card bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-hangat-pink/20 relative overflow-hidden mb-16 transform scale-95 opacity-0 transition-all duration-1000">
+      <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-2 bg-hangat-pink/40 w-32 h-8 rotate-1 opacity-80 rounded shadow-sm"></div>
+      <div class="flex justify-between items-start border-b border-hangat-pink/30 pb-6 mb-8">
+        <div>
+          <h2 class="font-serif text-2xl md:text-3xl font-bold text-hangat-terracotta">Fatma</h2>
+          <p class="text-sm text-gray-500 mt-1"></p>
+        </div>
+        <div class="text-right text-sm text-gray-400"><p>Juni, 2026</p></div>
+      </div>
+      <div class="space-y-6 text-base md:text-lg leading-relaxed text-justify font-sans">
+        <p>
+          Happy Graduation!! selamat menempuh pendidikan baru di sekolah baru ya Fat. Makasih ya Udh mau jadi Temen gw. Makasih ya Fat untuk semua saran yang pernah lu berikan. walaupun kita udh beda sekolah jangan lupain pertemanan kita ya. Jangan lupain pesan yang gw berikan ya fat. semoga di sekolah baru lu punya temen temen yang baik ya fat. Terimakasih untuk 3 tahun kebersamaan nya fat. Gw minta maaf ya kalo selama ini gw ada salah sama lu ada kata kata atau tindakan gw yang bikin lu marah
+        </p>
+        <p>
+          See You On Top Fat!!
+        </p>
+      </div>
+      <div class="mt-12 flex flex-col items-end border-t border-hangat-pink/30 pt-6">
+        <p class="text-sm text-gray-500">Salam</p>
+        <p class="font-tulis text-3xl text-hangat-terracotta mt-2 mb-1">Bima</p>
+        <p class="font-bold text-hangat-cokelat"></p>
+      </div>
+    </div>
+
+    <!-- SURAT 8: JANJI MASA DEPAN -->
+    <div id="letter-card-8" class="hidden letter-card bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-hangat-pink/20 relative overflow-hidden mb-16 transform scale-95 opacity-0 transition-all duration-1000">
+      <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-2 bg-hangat-pink/40 w-32 h-8 rotate-1 opacity-80 rounded shadow-sm"></div>
+      <div class="flex justify-between items-start border-b border-hangat-pink/30 pb-6 mb-8">
+        <div>
+          <h2 class="font-serif text-2xl md:text-3xl font-bold text-hangat-terracotta">freda</h2>
+          <p class="text-sm text-gray-500 mt-1"></p>
+        </div>
+        <div class="text-right text-sm text-gray-400"><p>Juni, 2026</p></div>
+      </div>
+      <div class="space-y-6 text-base md:text-lg leading-relaxed text-justify font-sans">
+        <p>
+          Happy Graduation!! Makasih ya dar, udah jadi bagian dari cerita masa SMP . Sedih banget ya setelah ini nggak akan bareng kayak dulu lagi. Pokoknya nanti, di mana pun kita berada, kita masih bisa ingat satu sama lain. Karena gw nggak akan lupa sama semua kenangan yang pernah kita lewatin. Maaf ya kalau gw ada salah atau ada Perbuatan atau kata kata gw yang bikin lu sakit hati
+        </p>
+        <p>
+          See You On Top Dar!!
+        </p>
+      </div>
+      <div class="mt-12 flex flex-col items-end border-t border-hangat-pink/30 pt-6">
+        <p class="text-sm text-gray-500">Salam</p>
+        <p class="font-tulis text-3xl text-hangat-terracotta mt-2 mb-1">Bima</p>
+        <p class="font-bold text-hangat-cokelat"></p>
+      </div>
+    </div>
+
+    <!-- SURAT 9: TERIMA KASIH KADO -->
+    <div id="letter-card-9" class="hidden letter-card bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-hangat-pink/20 relative overflow-hidden mb-16 transform scale-95 opacity-0 transition-all duration-1000">
+      <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-2 bg-hangat-pink/40 w-32 h-8 rotate-1 opacity-80 rounded shadow-sm"></div>
+      <div class="flex justify-between items-start border-b border-hangat-pink/30 pb-6 mb-8">
+        <div>
+          <h2 class="font-serif text-2xl md:text-3xl font-bold text-hangat-terracotta">Rifky</h2>
+          <p class="text-sm text-gray-500 mt-1"></p>
+        </div>
+        <div class="text-right text-sm text-gray-400"><p>Juni, 2026</p></div>
+      </div>
+      <div class="space-y-6 text-base md:text-lg leading-relaxed text-justify font-sans">
+        <p>
+          Happy Graduation ya ki!! Makasih ya udh mau temenin gw dari kelas 7. Makasih ya untu semua tawa canda dan ilmu yang perna lu berikan. Semoga lu suses ya di tempat baru. Semoga lu juga di Smk daet temen yang baik ya ki. GW juga minta maaf kalo ada salah entah kata kata perbuatan atau bercandaan gw yang bikin lu sakit hati <span class="font-semibold text-hangat-terracotta"></span> 
+        </p>
+        <p>
+          See You On Top Ki
+        </p>
+      </div>
+      <div class="mt-12 flex flex-col items-end border-t border-hangat-pink/30 pt-6">
+        <p class="text-sm text-gray-500">Salam </p>
+        <p class="font-tulis text-3xl text-hangat-terracotta mt-2 mb-1">Bima </p>
+        <p class="font-bold text-hangat-cokelat"></p>
+      </div>
+    </div>
+
+    <!-- HEADER NAVIGASI TUTUP SURAT (BAWAH) -->
+    <div class="flex justify-center items-center mt-8 border-t border-hangat-pink/30 pt-10">
+      <button onclick="closeActiveSurat()" class="flex items-center gap-2 px-6 py-3 bg-hangat-terracotta hover:bg-hangat-cokelat text-white rounded-full text-base font-semibold transition-all duration-300 shadow-md">
+        ← Tutup & Lipat Surat Kembali
+      </button>
+    </div>
+
+  </section>
+
+  <!-- ================= STREAMING_CHUNK: Logika Interaksi Jelas... ================= -->
+  <script>
+    // Variabel global untuk melacak amplop mana yang saat ini sedang aktif dibuka
+    let activeLetterId = null;
+
+    // Fungsi utama ketika salah satu amplop diklik untuk membuka suratnya
+    function openSurat(id) {
+      // Hasilkan partikel hati mengambang
+      createHeartExplosion();
+
+      // Set ID aktif
+      activeLetterId = id;
+
+      // Sembunyikan bagian lobi lobi (9 amplop & album)
+      const lobbySec = document.getElementById('lobby-section');
+      lobbySec.style.opacity = '0';
+      lobbySec.style.transform = 'translateY(-30px)';
+
+      setTimeout(() => {
+        lobbySec.classList.add('hidden');
+        
+        // Tampilkan kontainer wrapper surat
+        const contentSecWrapper = document.getElementById('content-section-wrapper');
+        contentSecWrapper.classList.remove('hidden');
+
+        // Sembunyikan semua kartu surat terlebih dahulu agar tidak tumpang tindih
+        const allLetterCards = document.querySelectorAll('.letter-card');
+        allLetterCards.forEach(card => {
+          card.classList.add('hidden');
+          card.style.transform = 'scale(0.95)';
+          card.style.opacity = '0';
+        });
+
+        // Tampilkan kartu surat spesifik yang diklik
+        const currentCard = document.getElementById(`letter-card-${id}`);
+        currentCard.classList.remove('hidden');
+
+        // Gulir halus ke arah surat
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // Berikan waktu jeda sedikit untuk efek transisi mulus
+        setTimeout(() => {
+          currentCard.style.transform = 'scale(1)';
+          currentCard.style.opacity = '1';
+        }, 100);
+
+      }, 500);
+    }
+
+    // Fungsi untuk melipat/menutup kembali surat yang sedang terbuka
+    function closeActiveSurat() {
+      if (activeLetterId === null) return;
+
+      const currentCard = document.getElementById(`letter-card-${activeLetterId}`);
+      const contentSecWrapper = document.getElementById('content-section-wrapper');
+      const lobbySec = document.getElementById('lobby-section');
+
+      // Animasi pemudaran kartu surat aktif
+      currentCard.style.transform = 'scale(0.95)';
+      currentCard.style.opacity = '0';
+
+      setTimeout(() => {
+        // Sembunyikan kontainer wrapper surat
+        contentSecWrapper.classList.add('hidden');
+        currentCard.classList.add('hidden');
+
+        // Munculkan kembali lobi utama (9 amplop)
+        lobbySec.classList.remove('hidden');
+        
+        // Kembalikan ke posisi teratas layar
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        setTimeout(() => {
+          lobbySec.style.opacity = '1';
+          lobbySec.style.transform = 'translateY(0)';
+          activeLetterId = null; // reset track ID
+        }, 50);
+
+      }, 500);
+    }
+
+    // Efek ledakan partikel cinta yang estetik (Biru, langit & bintang)
+    function createHeartExplosion() {
+      const container = document.body;
+      const colors = ['', '', '', '', ''];
+      
+      for (let i = 0; i < 30; i++) {
+        const p = document.createElement('div');
+        p.classList.add('heart-particle');
+        p.innerText = colors[Math.floor(Math.random() * colors.length)];
+        
+        // Posisikan di sekitar area klik / tengah layar
+        p.style.left = (window.innerWidth / 2) + (Math.random() * 100 - 50) + 'px';
+        p.style.top = (window.innerHeight / 2) + (Math.random() * 100 - 50) + 'px';
+        
+        // Kecepatan dan gerakan random
+        p.style.setProperty('--random-x', (Math.random() * 200 - 100) + 'px');
+        p.style.animationDelay = (Math.random() * 0.5) + 's';
+        
+        container.appendChild(p);
+
+        // Hapus elemen setelah animasi selesai agar memori tetap bersih
+        setTimeout(() => {
+          p.remove();
+        }, 3500);
+      }
+    }
+  </script>
+</body>
+</html>
